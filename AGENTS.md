@@ -2,6 +2,8 @@
 
 `@ponchopay/pp-nodejs` is a small ESM library (not an app). Public surface is only what `src/index.ts` re-exports: `createToken`, `createJWT`, `Client`, `Weekday`, `PaymentMethodType`. Do not export `Api`, `PPError`, or utils without an explicit request.
 
+> This file is for working on this package. If you're adding it to an application, read [Integrating with an AI coding agent](README.md#integrating-with-an-ai-coding-agent) in the README and the PonchoPay API docs at https://ponchocare.github.io/ponchopay-api-docs/llms-full.txt.
+
 ## Commands
 
 - `npm test` — `vitest run` against `src/`, not `dist`. One file: `npx vitest run test/client.spec.ts`. No `vitest.config`; tests do not hit the network (`node-fetch` / `Api` are mocked).
