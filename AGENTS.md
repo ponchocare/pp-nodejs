@@ -25,4 +25,4 @@
 - Default API base is `https://pay.ponchopay.com/`. Demo (see `example/index.js`) is `https://demo.ponchopay.com/`.
 - Amounts are minor units (pence). `createJWT` expires in `5s`. `createToken` is base64 SHA-256 of `` `${metadata}.${key}` ``.
 - `serialise({})` returns `''`, not `{}`. `Date` becomes ISO-8601; `Set` becomes an array. Keep the British spellings `serialise` / `deserialise`.
-- Callback signatures are HMAC-SHA256 (base64) of the raw body, header name `signature`.
+- Callback signatures are HMAC-SHA256 of the raw UTF-8 body, encoded as URL-safe Base64 without padding (`base64url`, matching what PonchoPay sends), header name `signature`. Standard Base64 signatures must be rejected.

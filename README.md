@@ -41,7 +41,6 @@ If you're an agent adding this package to an application:
 - Build against demo (`https://demo.ponchopay.com/`) with the integration key in an environment variable. Never put the key in browser code, logs or the repository.
 - Change order state only from verified webhooks, never from the redirects. Skip webhooks whose `id` you've already handled.
 - Create one `Client` with the key and the base URL. `initiatePayment()` and `initiateSubscription()` return the URL to send the parent to.
-- In 2.0.0 and 2.0.1, `isValidCallback`, `isValidRequest`, `parseCallback` and `parseRequest` reject genuine webhooks: they expect standard Base64, but PonchoPay signs with URL-safe Base64 without padding. Verify signatures with `node:crypto` as the [Node.js SDK page](https://docs.ponchopay.com/sdks/nodejs/#handle-webhooks) shows.
 
 ## Development
 
