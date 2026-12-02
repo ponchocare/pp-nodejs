@@ -51,7 +51,7 @@
     "prettier": "^3.0.3",
     "rimraf": "^6.1.4",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vitest": "^4.1.8"
+    "vitest": "^5.1.2"
   },
   "prettier": {
     "singleQuote": true,
