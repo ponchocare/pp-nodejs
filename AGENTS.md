@@ -2,6 +2,8 @@
 
 `@ponchopay/pp-nodejs` is a small ESM library (not an app). Public surface is only what `src/index.ts` re-exports: `createToken`, `createJWT`, `Client`, `Weekday`, `PaymentMethodType`. Do not export `Api`, `PPError`, or utils without an explicit request.
 
+> This file is for working on this package. If you're adding it to an application, read [Integrating with an AI coding agent](README.md#integrating-with-an-ai-coding-agent) in the README and the PonchoPay API docs at https://docs.ponchopay.com/llms-full.txt.
+
 ## Commands
 
 - `npm test` — `vitest run` against `src/`, not `dist`. One file: `npx vitest run test/client.spec.ts`. No `vitest.config`; tests do not hit the network (`node-fetch` / `Api` are mocked).
@@ -23,4 +25,4 @@
 - Default API base is `https://pay.ponchopay.com/`. Demo (see `example/index.js`) is `https://demo.ponchopay.com/`.
 - Amounts are minor units (pence). `createJWT` expires in `5s`. `createToken` is base64 SHA-256 of `` `${metadata}.${key}` ``.
 - `serialise({})` returns `''`, not `{}`. `Date` becomes ISO-8601; `Set` becomes an array. Keep the British spellings `serialise` / `deserialise`.
-- Callback signatures are HMAC-SHA256 (base64) of the raw body, header name `signature`.
+- Callback signatures are HMAC-SHA256 of the raw UTF-8 body, encoded as URL-safe Base64 without padding (`base64url`, matching what PonchoPay sends), header name `signature`. Standard Base64 signatures must be rejected.

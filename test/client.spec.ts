@@ -486,7 +486,7 @@ describe('Client', () => {
 
   describe('isValidCallback', () => {
     it('knows when a callback is valid', () => {
-      const signature = 'kyXg6pqvt0Bp+In62Z+mwgKkkuk2FhsvagjNTMuWdAs=';
+      const signature = 'kyXg6pqvt0Bp-In62Z-mwgKkkuk2FhsvagjNTMuWdAs';
       const payload = '{some json data}';
 
       const client = new Client(key);
@@ -501,8 +501,16 @@ describe('Client', () => {
       expect(client.isValidCallback(signature, payload)).toBeFalsy();
     });
 
+    it('rejects a callback signed with standard Base64', () => {
+      const signature = 'kyXg6pqvt0Bp+In62Z+mwgKkkuk2FhsvagjNTMuWdAs=';
+      const payload = '{some json data}';
+
+      const client = new Client(key);
+      expect(client.isValidCallback(signature, payload)).toBeFalsy();
+    });
+
     it('knows when a same-length callback signature is invalid', () => {
-      const signature = 'NsWFQ5SNr69U+uON7MeDI24edDJO+xEHs74fqAV/+k0=';
+      const signature = 'NsWFQ5SNr69U-uON7MeDI24edDJO-xEHs74fqAV_-k0';
       const payload = '{some json data}';
 
       const client = new Client(key);
@@ -514,7 +522,7 @@ describe('Client', () => {
     it('knows when a request is valid', async () => {
       const request = new Request('http://some/url', {
         method: 'POST',
-        headers: { signature: 'kyXg6pqvt0Bp+In62Z+mwgKkkuk2FhsvagjNTMuWdAs=' },
+        headers: { signature: 'kyXg6pqvt0Bp-In62Z-mwgKkkuk2FhsvagjNTMuWdAs' },
         body: '{some json data}',
       });
 
@@ -548,7 +556,7 @@ describe('Client', () => {
 
   describe('parseCallback', () => {
     it('parses a valid callback', () => {
-      const signature = 'NsWFQ5SNr69U+uON7MeDI24edDJO+xEHs74fqAV/+k0=';
+      const signature = 'NsWFQ5SNr69U-uON7MeDI24edDJO-xEHs74fqAV_-k0';
       const payload = '{"some":"json"}';
 
       const client = new Client(key);
@@ -567,7 +575,7 @@ describe('Client', () => {
     });
 
     it('fails to parse a callback with an invalid json', () => {
-      const signature = 'kyXg6pqvt0Bp+In62Z+mwgKkkuk2FhsvagjNTMuWdAs=';
+      const signature = 'kyXg6pqvt0Bp-In62Z-mwgKkkuk2FhsvagjNTMuWdAs';
       const payload = '{some json data}';
 
       const client = new Client(key);
@@ -577,7 +585,7 @@ describe('Client', () => {
     });
 
     it('fails to parse a callback with a json not representing an object', () => {
-      const signature = 'G+Fo4rc8YCAb948EySsV5frTduX1vIbzeKDKmc1ZSSY=';
+      const signature = 'G-Fo4rc8YCAb948EySsV5frTduX1vIbzeKDKmc1ZSSY';
       const payload = '[1,2,3]';
 
       const client = new Client(key);
@@ -591,7 +599,7 @@ describe('Client', () => {
     it('parses a valid request', async () => {
       const request = new Request('http://some/url', {
         method: 'POST',
-        headers: { signature: 'NsWFQ5SNr69U+uON7MeDI24edDJO+xEHs74fqAV/+k0=' },
+        headers: { signature: 'NsWFQ5SNr69U-uON7MeDI24edDJO-xEHs74fqAV_-k0' },
         body: '{"some":"json"}',
       });
 
@@ -616,7 +624,7 @@ describe('Client', () => {
     it('fails to parse a request with an invalid json', async () => {
       const request = new Request('http://some/url', {
         method: 'POST',
-        headers: { signature: 'kyXg6pqvt0Bp+In62Z+mwgKkkuk2FhsvagjNTMuWdAs=' },
+        headers: { signature: 'kyXg6pqvt0Bp-In62Z-mwgKkkuk2FhsvagjNTMuWdAs' },
         body: '{some json data}',
       });
 
@@ -629,7 +637,7 @@ describe('Client', () => {
     it('fails to parse a request with a json not representing an object', async () => {
       const request = new Request('http://some/url', {
         method: 'POST',
-        headers: { signature: 'G+Fo4rc8YCAb948EySsV5frTduX1vIbzeKDKmc1ZSSY=' },
+        headers: { signature: 'G-Fo4rc8YCAb948EySsV5frTduX1vIbzeKDKmc1ZSSY' },
         body: '[1,2,3]',
       });
 

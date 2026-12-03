@@ -21,7 +21,13 @@ describe('sha256', () => {
 describe('sha256Hmac', () => {
   it('calculates the HMAC SHA256 hash of some string', () => {
     expect(sha256Hmac('secret', 'hello')).toBe(
-      'iKqz7ejTrflNJquQ07r9SiCDBww7zOnAFO4EpEOEfAs=',
+      'iKqz7ejTrflNJquQ07r9SiCDBww7zOnAFO4EpEOEfAs',
+    );
+  });
+
+  it('encodes the hash as URL-safe Base64 without padding', () => {
+    expect(sha256Hmac('secret', 'hello4')).toBe(
+      '6582X4G_E64UopJs-OR8pDBuADVELRnPWb1E1NerxgE',
     );
   });
 });

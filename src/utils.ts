@@ -32,9 +32,9 @@ export function sha256(data: string): string {
  */
 export function sha256Hmac(key: string, data: string): string {
   return createHmac('sha256', Buffer.from(key, 'utf8'))
-    .update(data)
+    .update(data, 'utf8')
     .digest()
-    .toString('base64');
+    .toString('base64url');
 }
 
 /**
